@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  server:
+    build: ./server
+    container_name: phase10-backend
+    ports:
+      - "3173:3173"
+    volumes:
+      # Mountet den Code live, damit du nicht neu bauen musst bei Änderungen
+      - ./server:/app
+      - /app/node_modules
+    environment:
+      - PORT=3173
+
+  client:
+    build: ./client
+    container_name: phase10-frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      # Mountet den Code live (Hot Reloading)
+      - ./client:/app
+      - /app/node_modules
+    environment:
+      - CHOKIDAR_USEPOLLING=true # Wichtig für Hot-Reload auf manchen Systemen (Windows/Docker)
+    depends_on:
+      - server
